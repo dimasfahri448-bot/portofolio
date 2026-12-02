@@ -1,285 +1,163 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dimas Fahri Afa, A.Md.Kom. | Portofolio</title>
-  <meta name="description" content="Portofolio Dimas Fahri Afa, lulusan D3 Manajemen Informatika. Pengembang web dengan HTML, CSS, JavaScript, Bootstrap 5, CodeIgniter 4, dan MySQL.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-  <!-- Bila ingin dipisah: pindahkan isi <style> ke css/style.css dan isi <script> ke js/main.js -->
-  <style>
-    :root {
-      --ink: #1b2430;
-      --muted: #5d6877;
-      --line: #e3e7ed;
-      --bg: #f7f8fa;
-      --surface: #ffffff;
-      --accent: #2f5bea;
-      --accent-soft: #e8eefd;
-      --bs-body-font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --bs-body-color: var(--ink);
-      --bs-body-bg: var(--bg);
-    }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-    body { line-height: 1.7; }
-    a { color: var(--accent); }
-    .text-muted-2 { color: var(--muted); }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-    /* Navbar */
-    .navbar { background: rgba(247,248,250,.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-    .navbar-brand { font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
-    .nav-link { color: var(--muted); font-weight: 500; }
-    .nav-link:hover, .nav-link.active { color: var(--ink); }
-
-    /* Hero */
-    .hero { padding: 7rem 0 4.5rem; }
-    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.08; }
-    .hero .lead { color: var(--muted); max-width: 34rem; font-size: 1.15rem; }
-    .btn-accent { background: var(--accent); color: #fff; border: 0; padding: .7rem 1.4rem; font-weight: 600; border-radius: .6rem; }
-    .btn-accent:hover { background: #2449c4; color: #fff; }
-    .btn-line { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: .7rem 1.4rem; font-weight: 600; border-radius: .6rem; }
-    .btn-line:hover { border-color: var(--ink); color: var(--ink); }
-    .avatar {
-      width: min(100%, 280px); aspect-ratio: 1; border-radius: 50%;
-      background: var(--accent-soft); color: var(--accent);
-      display: grid; place-items: center; font-size: 5rem; font-weight: 800; letter-spacing: -.04em;
-      margin-inline: auto; overflow: hidden;
-    }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* Sections */
-    section { padding: 4.5rem 0; }
-    .section-title { font-size: clamp(1.6rem, 3.5vw, 2.1rem); font-weight: 700; letter-spacing: -.025em; margin-bottom: 2rem; }
-    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: .9rem; padding: 1.75rem; }
-    .fact { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
-    .fact:last-child { border-bottom: 0; }
-    .fact span:first-child { color: var(--muted); }
-    .fact span:last-child { font-weight: 600; text-align: right; }
-
-    /* Proyek utama */
-    .project { border-left: 4px solid var(--accent); }
-    .project h3 { font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 700; letter-spacing: -.02em; }
-    .tag { display: inline-block; background: var(--accent-soft); color: #1f3fa8; font-size: .85rem; font-weight: 600; padding: .25rem .7rem; border-radius: 2rem; margin: 0 .3rem .4rem 0; }
-    .stage { background: var(--bg); border: 1px solid var(--line); border-radius: .7rem; padding: 1.1rem; height: 100%; }
-    .stage i { color: var(--accent); font-size: 1.4rem; }
-    .stage h4 { font-size: 1rem; font-weight: 700; margin: .5rem 0 .3rem; }
-    .stage p { color: var(--muted); font-size: .92rem; margin: 0; }
-
-    /* Keahlian */
-    .skill { margin-bottom: 1.1rem; }
-    .skill-head { display: flex; justify-content: space-between; font-weight: 600; font-size: .95rem; margin-bottom: .35rem; }
-    .progress { height: 6px; background: var(--line); border-radius: 6px; }
-    .progress-bar { background: var(--accent); }
-
-    /* Kontak */
-    .contact-link { display: flex; align-items: center; gap: .9rem; padding: .9rem 0; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
-    .contact-link:last-child { border-bottom: 0; }
-    .contact-link i { color: var(--accent); font-size: 1.3rem; }
-    .contact-link:hover { color: var(--accent); }
-    footer { border-top: 1px solid var(--line); padding: 1.8rem 0; color: var(--muted); font-size: .92rem; }
-
-    @media (max-width: 767.98px) {
-      .hero { padding: 6rem 0 3rem; text-align: center; }
-      .hero .lead { margin-inline: auto; }
-      .hero .btn-row { justify-content: center; }
-      section { padding: 3.2rem 0; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dimas Fahri Afa, A.Md.Kom. | Portofolio</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;600;700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3b0;--ink:#14061f;--card:#ffffff;--pink:#ff2e93;--blue:#2d5bff;--lime:#b6ff3b;--org:#ff8a1f;--vio:#8b3dff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0b2e;--ink:#fff3b0;--card:#2a1247}}
+:root[data-theme="dark"]{--bg:#1a0b2e;--ink:#fff3b0;--card:#2a1247}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;
+background-image:radial-gradient(var(--pink) 2px,transparent 2px),radial-gradient(var(--blue) 2px,transparent 2px);background-size:36px 36px;background-position:0 0,18px 18px}
+.dsp{font-family:'Bungee',cursive}.mono{font-family:'Rubik Mono One',sans-serif}
+.box{background:var(--card);border:4px solid #14061f;box-shadow:8px 8px 0 var(--pink),16px 16px 0 var(--blue);transition:.2s}
+.box:hover{transform:translate(-4px,-4px) rotate(-.6deg);box-shadow:12px 12px 0 var(--pink),22px 22px 0 var(--blue)}
+.tag{display:inline-block;border:3px solid #14061f;padding:.15rem .7rem;font-weight:700;color:#14061f;transform:rotate(-2deg);margin:.2rem}
+.stroke{-webkit-text-stroke:3px #14061f;color:var(--lime);text-shadow:6px 6px 0 var(--pink),12px 12px 0 var(--blue)}
+.mq{display:flex;width:max-content;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(40px) rotate(2deg);transition:.7s}.rv.on{opacity:1;transform:none}
+.float{animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-16px) rotate(8deg)}}
+.spin{animation:sp 14s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.bar{height:22px;border:3px solid #14061f;background:#fff;overflow:hidden}.bar i{display:block;height:100%;width:0;transition:1.4s;background:repeating-linear-gradient(45deg,var(--pink),var(--pink) 10px,var(--org) 10px,var(--org) 20px)}
+.btn{display:inline-block;border:4px solid #14061f;padding:.7rem 1.4rem;font-weight:700;color:#14061f;box-shadow:6px 6px 0 #14061f;transition:.15s}
+.btn:hover{transform:translate(4px,4px);box-shadow:2px 2px 0 #14061f}
+.spark{position:fixed;pointer-events:none;font-size:20px;z-index:50;animation:sk .8s forwards}
+@keyframes sk{to{transform:translateY(-40px) scale(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mq,.float,.spin{animation:none}}
+</style>
 </head>
 <body>
 
-  <nav class="navbar navbar-expand-md fixed-top">
-    <div class="container">
-      <a class="navbar-brand" href="#beranda">Dimas Fahri Afa</a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Buka menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav ms-auto gap-md-2">
-          <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
-          <li class="nav-item"><a class="nav-link" href="#proyek">Proyek</a></li>
-          <li class="nav-item"><a class="nav-link" href="#keahlian">Keahlian</a></li>
-          <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+<nav class="sticky top-0 z-40 border-b-4 border-[#14061f] bg-[var(--lime)] text-[#14061f]" style="top:env(safe-area-inset-top,0px)">
+ <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-2 flex-wrap">
+  <span class="dsp text-xl">DFA★</span>
+  <div class="flex gap-3 text-sm font-bold flex-wrap">
+   <a href="#tentang" class="hover:underline">TENTANG</a><a href="#proyek" class="hover:underline">PROYEK</a><a href="#proses" class="hover:underline">PROSES</a><a href="#skill" class="hover:underline">SKILL</a><a href="#kontak" class="hover:underline">KONTAK</a>
+  </div>
+ </div>
+</nav>
 
-  <main>
-    <!-- Beranda -->
-    <header class="hero" id="beranda">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-md-7 order-2 order-md-1">
-            <h1>Dimas Fahri Afa, A.Md.Kom.</h1>
-            <p class="lead mt-3 mb-4">Lulusan D3 Manajemen Informatika yang membangun sistem informasi berbasis web dengan tampilan rapi, responsif, dan mudah digunakan.</p>
-            <div class="d-flex flex-wrap gap-2 btn-row">
-              <a href="#proyek" class="btn btn-accent">Lihat proyek</a>
-              <a href="#kontak" class="btn btn-line">Hubungi saya</a>
-            </div>
-          </div>
-          <div class="col-md-5 order-1 order-md-2">
-            <!-- Ganti dengan foto: <div class="avatar"><img src="img/foto.jpg" alt="Foto Dimas Fahri Afa"></div> -->
-            <div class="avatar" role="img" aria-label="Inisial Dimas Fahri Afa">DF</div>
-          </div>
-        </div>
-      </div>
-    </header>
+<header class="relative max-w-6xl mx-auto px-4 pt-14 pb-20">
+ <div class="absolute -top-2 right-2 text-7xl float">✦</div>
+ <div class="absolute bottom-6 left-0 text-6xl spin">✺</div>
+ <div class="absolute top-40 right-1/3 text-5xl float" style="animation-delay:1s">▲</div>
+ <p class="tag bg-[var(--org)]">HALO, SAYA ↓</p>
+ <h1 class="dsp stroke text-5xl sm:text-7xl md:text-8xl leading-none mt-3">DIMAS<br>FAHRI<br>AFA<span class="text-[var(--pink)]">.</span></h1>
+ <p class="mono text-lg sm:text-2xl mt-6 bg-[var(--blue)] text-white inline-block px-3 py-1 border-4 border-[#14061f] -rotate-1">A.Md.Kom.</p>
+ <p class="mt-6 text-xl sm:text-2xl max-w-2xl font-semibold">Lulusan D3 Manajemen Informatika. Saya membangun <span id="typed" class="bg-[var(--lime)] text-[#14061f] px-2 border-2 border-[#14061f]"></span><span class="animate-pulse">|</span></p>
+ <div class="mt-8 flex flex-wrap gap-4">
+  <a href="#proyek" class="btn bg-[var(--pink)]">LIHAT PROYEK →</a>
+  <a href="#kontak" class="btn bg-[var(--lime)]">HUBUNGI SAYA ✉</a>
+  <button id="theme" class="btn bg-[var(--org)]">◐ TEMA</button>
+ </div>
+</header>
 
-    <!-- Tentang -->
-    <section id="tentang">
-      <div class="container">
-        <h2 class="section-title">Tentang saya</h2>
-        <div class="row g-4">
-          <div class="col-lg-7">
-            <p>Saya Dimas Fahri Afa, lulusan Diploma 3 Manajemen Informatika dengan gelar A.Md.Kom. Saya tertarik pada pengembangan web, mulai dari menganalisis kebutuhan, merancang sistem, sampai membuat antarmuka yang nyaman dipakai di berbagai ukuran layar.</p>
-            <p class="mb-0">Pengalaman utama saya adalah membangun sistem informasi profil sekolah sebagai tugas akhir, lengkap dengan perancangan UML dan basis data MySQL. Saya terbiasa bekerja secara bertahap dan terdokumentasi.</p>
-          </div>
-          <div class="col-lg-5">
-            <div class="panel">
-              <div class="fact"><span>Nama</span><span>Dimas Fahri Afa, A.Md.Kom.</span></div>
-              <div class="fact"><span>Tanggal lahir</span><span>20 Februari 2004</span></div>
-              <div class="fact"><span>Usia</span><span id="usia">-</span></div>
-              <div class="fact"><span>Pendidikan</span><span>D3 Manajemen Informatika</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="border-y-4 border-[#14061f] bg-[var(--pink)] text-[#14061f] overflow-hidden py-3 rotate-1 scale-105">
+ <div class="mq dsp text-2xl whitespace-nowrap" id="mq1"></div>
+</div>
 
-    <!-- Proyek -->
-    <section id="proyek">
-      <div class="container">
-        <h2 class="section-title">Proyek tugas akhir</h2>
-        <article class="panel project p-4 p-md-5">
-          <h3>Rancang Bangun Sistem Informasi Profil Sekolah Berbasis Web di SMP PGRI 1 Karangsambung</h3>
-          <p class="text-muted-2 mt-3">Website profil sekolah untuk menyajikan informasi SMP PGRI 1 Karangsambung secara terpusat dan mudah diakses, dengan tampilan responsif untuk komputer maupun ponsel.</p>
-          <div class="mb-4">
-            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap 5</span><span class="tag">CodeIgniter 4</span><span class="tag">MySQL</span>
-          </div>
+<section id="tentang" class="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-5 gap-10">
+ <div class="md:col-span-2 rv">
+  <div class="box p-6 relative text-center">
+   <div class="absolute -top-5 -right-5 bg-[var(--lime)] text-[#14061f] border-4 border-[#14061f] rounded-full w-20 h-20 flex items-center justify-center dsp text-xl rotate-12">A.Md<br>Kom</div>
+   <div class="w-44 h-44 mx-auto rounded-full border-4 border-[#14061f] bg-gradient-to-br from-[var(--vio)] via-[var(--pink)] to-[var(--org)] flex items-center justify-center dsp text-6xl text-white">DFA</div>
+   <p class="dsp text-2xl mt-4">Dimas Fahri Afa</p>
+   <p class="font-semibold">Lahir 20 Februari 2004 · <span id="age"></span> tahun</p>
+  </div>
+ </div>
+ <div class="md:col-span-3 rv">
+  <h2 class="dsp text-4xl sm:text-5xl mb-6"><span class="bg-[var(--blue)] text-white px-3">TENTANG</span> SAYA</h2>
+  <div class="box p-6 text-lg leading-relaxed">
+   <p>Saya mahasiswa program <b>D3 Manajemen Informatika</b> yang menyukai pengembangan web. Saya terbiasa merancang sistem dari analisis kebutuhan sampai implementasi, mulai dari diagram UML, antarmuka, sampai basis data.</p>
+   <p class="mt-4">Tugas akhir saya membangun sistem informasi profil sekolah berbasis web. Dari situ saya belajar bahwa sistem yang baik berawal dari perancangan yang rapi.</p>
+   <div class="mt-5"><span class="tag bg-[var(--lime)]">Web Developer</span><span class="tag bg-[var(--org)]">System Analyst</span><span class="tag bg-[var(--pink)]">UI Enthusiast</span><span class="tag bg-[var(--vio)] !text-white">Database</span></div>
+  </div>
+ </div>
+</section>
 
-          <h4 class="h6 fw-bold mb-3">Tahapan perancangan</h4>
-          <div class="row g-3">
-            <div class="col-md-4">
-              <div class="stage">
-                <i class="bi bi-people"></i>
-                <h4>Use case diagram</h4>
-                <p>Memetakan pengguna sistem dan fitur yang dapat mereka akses.</p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="stage">
-                <i class="bi bi-diagram-3"></i>
-                <h4>Activity diagram</h4>
-                <p>Menggambarkan alur kerja setiap proses di dalam sistem.</p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="stage">
-                <i class="bi bi-arrow-left-right"></i>
-                <h4>Sequence diagram</h4>
-                <p>Menjelaskan urutan interaksi antara pengguna, antarmuka, dan basis data.</p>
-              </div>
-            </div>
-          </div>
+<section id="proyek" class="py-20 bg-[var(--vio)] border-y-4 border-[#14061f]">
+ <div class="max-w-6xl mx-auto px-4">
+  <h2 class="dsp text-4xl sm:text-6xl text-white mb-10 rv">PROYEK <span class="text-[var(--lime)]">UNGGULAN</span></h2>
+  <div class="box p-6 sm:p-10 rv relative">
+   <span class="tag bg-[var(--org)] absolute -top-4 left-6">TUGAS AKHIR D3</span>
+   <h3 class="dsp text-2xl sm:text-4xl mt-3 leading-tight">RANCANG BANGUN SISTEM INFORMASI PROFIL SEKOLAH BERBASIS WEB DI SMP PGRI 1 KARANGSAMBUNG</h3>
+   <p class="mt-5 text-lg">Website profil sekolah yang menyajikan informasi SMP PGRI 1 Karangsambung secara terpusat dan mudah diakses, dibangun dengan framework CodeIgniter 4 dan antarmuka responsif Bootstrap 5.</p>
+   <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-5 gap-4 text-center text-[#14061f]">
+    <div class="p-3 border-4 border-[#14061f] bg-[var(--pink)] font-bold">HTML</div>
+    <div class="p-3 border-4 border-[#14061f] bg-[var(--lime)] font-bold">CSS + JS</div>
+    <div class="p-3 border-4 border-[#14061f] bg-[var(--org)] font-bold">Bootstrap 5</div>
+    <div class="p-3 border-4 border-[#14061f] bg-[#7fd8ff] font-bold">CodeIgniter 4</div>
+    <div class="p-3 border-4 border-[#14061f] bg-[#ffe14d] font-bold">MySQL</div>
+   </div>
+  </div>
+ </div>
+</section>
 
-          <!-- Tambahkan tautan jika sudah ada -->
-          <div class="d-flex flex-wrap gap-2 mt-4">
-            <a href="#" class="btn btn-line btn-sm"><i class="bi bi-github me-1"></i> Kode sumber</a>
-            <a href="#" class="btn btn-line btn-sm"><i class="bi bi-box-arrow-up-right me-1"></i> Lihat demo</a>
-          </div>
-        </article>
-      </div>
-    </section>
+<section id="proses" class="max-w-6xl mx-auto px-4 py-20">
+ <h2 class="dsp text-4xl sm:text-6xl mb-10 rv">TAHAPAN <span class="bg-[var(--pink)] text-white px-3 -rotate-2 inline-block">PERANCANGAN</span></h2>
+ <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+  <div class="box p-5 rv"><p class="dsp text-6xl text-[var(--pink)]">01</p><h4 class="dsp text-xl">Use Case Diagram</h4><p class="mt-2">Memetakan aktor dan fungsi sistem yang dibutuhkan pengguna.</p></div>
+  <div class="box p-5 rv"><p class="dsp text-6xl text-[var(--blue)]">02</p><h4 class="dsp text-xl">Activity Diagram</h4><p class="mt-2">Menggambarkan alur aktivitas dan logika proses dalam sistem.</p></div>
+  <div class="box p-5 rv"><p class="dsp text-6xl text-[var(--org)]">03</p><h4 class="dsp text-xl">Sequence Diagram</h4><p class="mt-2">Menjelaskan interaksi antar objek berdasarkan urutan waktu.</p></div>
+  <div class="box p-5 rv"><p class="dsp text-6xl text-[var(--vio)]">04</p><h4 class="dsp text-xl">Implementasi</h4><p class="mt-2">Pengkodean dengan CI4, antarmuka Bootstrap 5, dan basis data MySQL.</p></div>
+ </div>
+</section>
 
-    <!-- Keahlian -->
-    <section id="keahlian">
-      <div class="container">
-        <h2 class="section-title">Keahlian</h2>
-        <div class="row g-4">
-          <div class="col-md-6" id="skills-left"></div>
-          <div class="col-md-6" id="skills-right"></div>
-        </div>
-      </div>
-    </section>
+<section id="skill" class="py-20 bg-[var(--lime)] text-[#14061f] border-y-4 border-[#14061f]">
+ <div class="max-w-4xl mx-auto px-4">
+  <h2 class="dsp text-4xl sm:text-6xl mb-10">SKILL <span class="bg-[#14061f] text-[var(--lime)] px-3">SET</span></h2>
+  <div id="skills" class="space-y-5"></div>
+  <p class="mt-6 text-sm font-semibold">* Persentase adalah gambaran tingkat kenyamanan saya, silakan sesuaikan.</p>
+ </div>
+</section>
 
-    <!-- Kontak -->
-    <section id="kontak">
-      <div class="container">
-        <h2 class="section-title">Kontak</h2>
-        <div class="row">
-          <div class="col-lg-6">
-            <p class="text-muted-2">Terbuka untuk magang, pekerjaan, maupun kolaborasi proyek web. Silakan hubungi saya lewat salah satu kanal berikut.</p>
-            <div class="panel py-2">
-              <!-- Ganti dengan data kontak Anda -->
-              <a class="contact-link" href="mailto:emailanda@example.com"><i class="bi bi-envelope"></i> emailanda@example.com</a>
-              <a class="contact-link" href="https://github.com/usernameanda" target="_blank" rel="noopener"><i class="bi bi-github"></i> github.com/usernameanda</a>
-              <a class="contact-link" href="https://linkedin.com/in/usernameanda" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> linkedin.com/in/usernameanda</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+<div class="border-b-4 border-[#14061f] bg-[var(--blue)] text-white overflow-hidden py-3 -rotate-1 scale-105 my-10">
+ <div class="mq dsp text-2xl whitespace-nowrap" id="mq2" style="animation-direction:reverse"></div>
+</div>
 
-  <footer>
-    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-1">
-      <span>&copy; <span id="tahun"></span> Dimas Fahri Afa, A.Md.Kom.</span>
-      <span>Dibuat dengan HTML, CSS, JavaScript, dan Bootstrap 5</span>
-    </div>
-  </footer>
+<section id="kontak" class="max-w-4xl mx-auto px-4 pb-24 text-center">
+ <h2 class="dsp stroke text-5xl sm:text-7xl rv">AYO<br>KOLABORASI!</h2>
+ <p class="mt-6 text-xl font-semibold">Terbuka untuk magang, proyek web, dan peluang kerja.</p>
+ <div class="mt-8 flex flex-wrap justify-center gap-4">
+  <a href="mailto:emailkamu@example.com" class="btn bg-[var(--pink)]">✉ EMAIL</a>
+  <a href="https://github.com/" class="btn bg-[var(--lime)]">GITHUB</a>
+  <a href="https://linkedin.com/" class="btn bg-[var(--org)]">LINKEDIN</a>
+ </div>
+ <p class="mt-4 text-sm">Ganti tautan di atas dengan akun milik Anda.</p>
+</section>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    // Usia dihitung otomatis dari tanggal lahir
-    const lahir = new Date(2004, 1, 20);
-    const now = new Date();
-    let usia = now.getFullYear() - lahir.getFullYear();
-    const belumUlangTahun = now.getMonth() < lahir.getMonth() ||
-      (now.getMonth() === lahir.getMonth() && now.getDate() < lahir.getDate());
-    if (belumUlangTahun) usia--;
-    document.getElementById('usia').textContent = usia + ' tahun';
-    document.getElementById('tahun').textContent = now.getFullYear();
+<footer class="bg-[#14061f] text-[#fff3b0] text-center py-6 dsp">© 2026 DIMAS FAHRI AFA, A.MD.KOM. ★ DIBUAT DENGAN HTML · CSS · JS · TAILWIND</footer>
 
-    // Daftar keahlian (ubah nilai sesuai kemampuan Anda)
-    const skills = [
-      ['HTML', 90], ['CSS', 85], ['JavaScript', 75], ['Bootstrap 5', 90],
-      ['CodeIgniter 4', 75], ['MySQL', 80], ['Perancangan UML', 85]
-    ];
-    skills.forEach(([nama, nilai], i) => {
-      const el = document.createElement('div');
-      el.className = 'skill';
-      el.innerHTML = `
-        <div class="skill-head"><span>${nama}</span><span>${nilai}%</span></div>
-        <div class="progress" role="progressbar" aria-label="${nama}" aria-valuenow="${nilai}" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress-bar" style="width:${nilai}%"></div>
-        </div>`;
-      document.getElementById(i < 4 ? 'skills-left' : 'skills-right').appendChild(el);
-    });
-
-    // Tandai menu aktif saat scroll
-    const links = document.querySelectorAll('.nav-link');
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('section[id]').forEach(s => obs.observe(s));
-
-    // Tutup menu mobile setelah klik
-    links.forEach(l => l.addEventListener('click', () => {
-      const menu = document.getElementById('menu');
-      if (menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide();
-    }));
-  </script>
+<script>
+const words=['Sistem Informasi','Website Responsif','Aplikasi CodeIgniter 4','Basis Data MySQL'];
+let w=0,c=0,del=false;const t=document.getElementById('typed');
+(function type(){const s=words[w];t.textContent=s.slice(0,c);
+ if(!del&&c++===s.length){del=true;return setTimeout(type,1200)}
+ if(del&&--c<0){del=false;c=0;w=(w+1)%words.length}
+ setTimeout(type,del?40:90)})();
+const b=new Date(2004,1,20),n=new Date();let a=n.getFullYear()-2004;
+if(n<new Date(n.getFullYear(),1,20))a--;document.getElementById('age').textContent=a;
+const m1='★ WEB DEVELOPER ✺ SYSTEM ANALYST ✦ CODEIGNITER 4 ▲ MYSQL ';
+document.getElementById('mq1').innerHTML=(`<span class="px-4">${m1}</span>`).repeat(8);
+const m2='● HTML ● CSS ● JAVASCRIPT ● TAILWIND ● BOOTSTRAP 5 ● UML ';
+document.getElementById('mq2').innerHTML=(`<span class="px-4">${m2}</span>`).repeat(8);
+const sk=[['HTML & CSS',90],['JavaScript',70],['Tailwind CSS',75],['Bootstrap 5',88],['CodeIgniter 4 (PHP)',78],['MySQL',80],['Diagram UML',85]];
+document.getElementById('skills').innerHTML=sk.map(([k,v])=>`<div><div class="flex justify-between dsp"><span>${k}</span><span>${v}%</span></div><div class="bar"><i data-w="${v}"></i></div></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');
+ e.target.querySelectorAll?.('.bar i').forEach(i=>i.style.width=i.dataset.w+'%')}}),{threshold:.15});
+document.querySelectorAll('.rv,#skills').forEach(el=>io.observe(el));
+document.getElementById('theme').onclick=()=>{const r=document.documentElement;
+ const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+ r.dataset.theme=dark?'light':'dark'};
+let last=0;addEventListener('pointermove',e=>{const now=Date.now();if(now-last<90)return;last=now;
+ const s=document.createElement('span');s.className='spark';s.textContent=['✦','★','✺','▲'][Math.random()*4|0];
+ s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.color=['#ff2e93','#2d5bff','#ff8a1f','#8b3dff'][Math.random()*4|0];
+ document.body.appendChild(s);setTimeout(()=>s.remove(),800)});
+</script>
 </body>
 </html>
